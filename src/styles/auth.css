@@ -1,0 +1,68 @@
+/* ───────────────────────── Auth ───────────────────────── */
+.auth-screen, .invite {
+  position: fixed; inset: 0; z-index: 40; background: var(--bg); padding: 20px;
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; overflow: auto;
+}
+.auth-art, .invite-art {
+  position: relative; overflow: hidden; border-radius: 28px; background-size: cover; background-position: center; padding: 44px; color: #fff;
+  display: flex; flex-direction: column; min-height: calc(100vh - 40px); box-shadow: var(--shadow-lg);
+}
+.auth-art::before, .auth-art::after {
+  content: ""; position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; animation: float 12s ease-in-out infinite;
+}
+.auth-art::before { width: 360px; height: 360px; background: rgba(245, 183, 42, 0.35); right: -80px; top: -80px; }
+.auth-art::after { width: 420px; height: 420px; background: rgba(91, 108, 255, 0.4); left: -120px; bottom: -140px; animation-delay: -6s; }
+.auth-art > * { position: relative; z-index: 1; }
+.auth-art .logo { padding: 0; }
+.auth-art h1, .invite-art h1 { white-space: pre-line; margin: auto 0 18px; font-size: 48px; line-height: 1.08; letter-spacing: -0.04em; font-weight: 800; color: #fff; }
+.auth-stats { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.auth-stats span {
+  padding: 14px 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px); display: flex; flex-direction: column; font-size: 12px; color: rgba(225, 230, 255, 0.75); font-weight: 600;
+}
+.auth-stats b { font-size: 22px; color: #fff; letter-spacing: -0.03em; font-weight: 800; }
+.auth-form, .invite-form {
+  background: var(--surface); border-radius: 28px; border: 1px solid var(--line); box-shadow: var(--shadow);
+  padding: 48px max(36px, calc((100% - 470px) / 2)); overflow: auto; display: flex; flex-direction: column; justify-content: center;
+}
+.auth-form > small { color: var(--accent); font-weight: 800; letter-spacing: 0.12em; font-size: 11px; }
+.auth-form > h1, .invite-form h1 { font-size: 32px; margin: 6px 0 6px; letter-spacing: -0.035em; font-weight: 800; }
+.auth-form > p, .invite-form > p { color: var(--muted); font-size: 14.5px; margin: 0 0 12px; }
+.auth-form label, .invite-form label { display: flex; flex-direction: column; gap: 7px; font-weight: 650; font-size: 13px; margin: 8px 0; color: var(--ink-2); }
+.auth-form input {
+  min-height: 48px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 13px; background: var(--input-bg); color: var(--ink);
+  outline: 0; font-weight: 500; transition: 0.18s var(--ease);
+}
+.auth-form input:focus { border-color: var(--accent); box-shadow: var(--ring); }
+.password-field { position: relative; display: block; }
+.password-field input { width: 100%; padding-right: 46px; }
+.password-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.password-toggle:hover { color: var(--ink); background: var(--accent-soft); }
+.auth-form > .btn, .invite-form > .btn { width: 100%; margin-top: 14px; min-height: 50px; font-size: 15px; border-radius: 14px; }
+.auth-form .inline-actions { margin-top: 14px; justify-content: center; gap: 4px; }
+.auth-form .inline-actions .btn { min-height: 34px; padding: 0 12px; font-size: 12.5px; border: 0; box-shadow: none; background: transparent; color: var(--muted); }
+.auth-form .inline-actions .btn:hover { color: var(--accent); background: var(--accent-soft); transform: none; }
+.invite-info { background: var(--surface-2); border: 1px solid var(--line); padding: 6px 14px; border-radius: 14px; margin: 12px 0; }
+.invite-info span { display: grid; grid-template-columns: 140px 1fr auto; padding: 9px 4px; color: var(--muted); align-items: center; font-size: 13px; }
+.invite-info span + span { border-top: 1px solid var(--line); }
+.invite-info b { color: var(--ink); }
+.expiry { background: var(--amber-soft); border-radius: 14px; padding: 12px 14px; color: var(--amber-ink); display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+.expiry p { margin: 0; font-weight: 650; }
+.expiry small { display: block; font-weight: 500; opacity: 0.85; }
+.feature {
+  display: flex; gap: 14px; align-items: center; margin: 12px 0; padding: 14px 16px; border-radius: 16px; max-width: 440px;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px);
+}
+.feature > svg { width: 38px; height: 38px; padding: 9px; border-radius: 11px; background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--gold-ink); flex: 0 0 auto; }
+.feature span { color: rgba(225, 230, 255, 0.75); font-size: 13px; }
+.feature b { display: block; color: #fff; font-size: 14.5px; }
+.demo-title { margin: 22px 0 8px; display: flex; align-items: center; gap: 10px; color: var(--faint); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.demo-title::before, .demo-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.demo-grid button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; border: 1px solid var(--line);
+  background: var(--surface-2); border-radius: 13px; padding: 11px 12px; color: var(--ink); transition: 0.18s var(--ease);
+}
+.demo-grid button:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+.demo-grid b { font-size: 13px; }
+.demo-grid small { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }

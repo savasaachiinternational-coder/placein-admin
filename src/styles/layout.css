@@ -1,0 +1,138 @@
+/* ───────────────────────── App shell ───────────────────────── */
+.app {
+  display: flex; min-height: 100vh; background:
+    radial-gradient(900px 500px at 100% -10%, var(--bg-glow-2), transparent 60%),
+    radial-gradient(700px 400px at 20% -15%, var(--bg-glow-1), transparent 60%),
+    var(--bg);
+}
+
+.sidebar {
+  width: 264px; flex: 0 0 264px; color: #fff; position: sticky; top: 0; height: 100vh; overflow: hidden;
+  display: flex; flex-direction: column; z-index: 30;
+  background:
+    radial-gradient(420px 260px at 0% 0%, rgba(245, 183, 42, 0.16), transparent 60%),
+    radial-gradient(380px 300px at 100% 100%, rgba(91, 108, 255, 0.22), transparent 60%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+.sidebar nav { display: flex; flex-direction: column; overflow-y: auto; padding: 4px 14px 12px; flex: 1; scrollbar-color: rgba(255,255,255,0.14) transparent; }
+.sidebar nav::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); background-clip: content-box; }
+
+.logo { display: flex; align-items: center; gap: 11px; padding: 22px 24px 18px; color: var(--gold); }
+.logo-mark {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex: 0 0 auto;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--gold-ink);
+  box-shadow: 0 8px 22px -6px rgba(245, 183, 42, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.logo b { font-size: 23px; color: #fff; letter-spacing: -0.04em; font-weight: 800; }
+.logo b span { color: var(--gold); }
+.logo em {
+  margin-left: auto; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #d9ddff; padding: 4px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar nav a {
+  position: relative; color: rgba(226, 230, 255, 0.72); width: 100%; min-height: 40px;
+  display: flex; align-items: center; gap: 12px; border-radius: 11px; padding: 0 12px;
+  margin: 1px 0; font-weight: 550; font-size: 13.5px; text-decoration: none;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+.sidebar nav a svg { flex: 0 0 auto; opacity: 0.85; transition: transform 0.2s var(--ease); }
+.sidebar nav a:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.sidebar nav a:hover svg { transform: scale(1.08); }
+.sidebar nav a.active {
+  background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--gold-ink); font-weight: 700;
+  box-shadow: 0 10px 24px -10px rgba(245, 183, 42, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.sidebar nav a.active svg { opacity: 1; }
+.sidebar nav a i { width: 8px; height: 8px; background: #2fd47a; border-radius: 50%; margin-left: auto; box-shadow: 0 0 0 3px rgba(47, 212, 122, 0.2); animation: pulse 2.2s infinite; }
+.section {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: rgba(190, 198, 245, 0.5);
+  margin: 18px 12px 6px; text-transform: uppercase;
+}
+.side-foot { padding: 12px 14px 16px; border-top: 1px solid rgba(255, 255, 255, 0.07); display: flex; flex-direction: column; gap: 10px; }
+.side-user {
+  display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.side-user p { margin: 0; display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.side-user b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-user small { color: rgba(210, 215, 250, 0.6); font-size: 11.5px; }
+.side-user button {
+  border: 0; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.06); color: rgba(230, 233, 255, 0.8); transition: 0.18s var(--ease);
+}
+.side-user button:hover { background: rgba(229, 56, 79, 0.25); color: #fff; }
+.side-foot select {
+  width: 100%; height: 36px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05); color: rgba(220, 225, 255, 0.8); padding: 0 10px; font-size: 12.5px; outline: 0;
+}
+.side-foot select option, .side-foot select optgroup { background: var(--navy-2); color: #fff; }
+.scrim { display: none; }
+
+.workspace { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+header.topbar {
+  height: 72px; background: var(--glass); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 28px; gap: 10px;
+  position: sticky; top: 0; z-index: 20;
+}
+.menu-btn { display: none !important; }
+.switcher, .country {
+  height: 40px; border: 1px solid var(--line); border-radius: 12px; display: flex; align-items: center;
+  gap: 8px; padding: 0 12px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); white-space: nowrap;
+}
+.switcher svg { color: var(--gold); }
+.switcher select, .country select { border: 0; background: transparent; font-weight: 650; outline: 0; color: var(--ink); }
+.country select option { background: var(--surface); }
+.country { font-weight: 600; color: var(--ink-2); }
+.country svg { color: var(--accent); }
+.head-search {
+  margin-left: auto; display: flex; align-items: center; gap: 10px; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 12px; height: 40px; width: min(420px, 34vw); padding: 0 8px 0 14px;
+  background: var(--surface-2); transition: 0.2s var(--ease);
+}
+.head-search:focus-within { background: var(--surface); border-color: var(--accent); box-shadow: var(--ring); }
+.head-search input { border: 0; outline: 0; width: 100%; background: transparent; color: var(--ink); }
+.head-search input::placeholder { color: var(--faint); }
+.head-search kbd {
+  font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); padding: 3px 7px; border-radius: 7px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 0 var(--line-strong); white-space: nowrap;
+}
+.icon-btn {
+  border: 1px solid var(--line); background: var(--surface); position: relative; width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center; color: var(--ink-2); box-shadow: var(--shadow-sm); transition: 0.18s var(--ease); flex: 0 0 auto;
+}
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn:hover { color: var(--ink); border-color: var(--line-strong); transform: translateY(-1px); }
+.icon-btn i { position: absolute; width: 8px; height: 8px; background: var(--red); border-radius: 50%; right: 9px; top: 9px; box-shadow: 0 0 0 2px var(--surface); }
+.profile-wrap { position: relative; }
+.profile {
+  border: 1px solid transparent; background: transparent; display: flex; align-items: center; gap: 10px; text-align: left;
+  padding: 4px 8px 4px 4px; border-radius: 14px; transition: 0.18s var(--ease); color: var(--ink);
+}
+.profile:hover { background: var(--surface); border-color: var(--line); }
+.profile b { display: flex; flex-direction: column; font-size: 13.5px; line-height: 1.2; font-weight: 700; }
+.profile small, .muted { font-weight: 500; color: var(--muted); }
+.profile > svg { color: var(--muted); }
+.profile .ava { width: 36px; height: 36px; font-size: 12px; }
+.menu-pop {
+  position: absolute; right: 0; top: calc(100% + 8px); width: 248px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; box-shadow: var(--shadow-lg); padding: 6px; z-index: 40; animation: pop 0.18s var(--ease);
+}
+.menu-pop header { padding: 10px 10px 12px; border-bottom: 1px solid var(--line); margin-bottom: 6px; display: flex; flex-direction: column; }
+.menu-pop header small { color: var(--muted); }
+.menu-pop button {
+  display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; padding: 10px; border-radius: 10px;
+  text-align: left; font-weight: 600; color: var(--ink-2);
+}
+.menu-pop button:hover { background: var(--surface-2); color: var(--ink); }
+.menu-pop button.danger-item { color: var(--red-ink); }
+.menu-pop button.danger-item:hover { background: var(--red-soft); }
+
+main { padding: 28px 32px 64px; width: 100%; max-width: 1720px; margin: 0 auto; }
+main > * { animation: rise 0.45s var(--ease) both; }
+main > *:nth-child(2) { animation-delay: 0.04s; }
+main > *:nth-child(3) { animation-delay: 0.08s; }
+main > *:nth-child(4) { animation-delay: 0.12s; }
+main > *:nth-child(5) { animation-delay: 0.16s; }
+main > *:nth-child(n+6) { animation-delay: 0.2s; }

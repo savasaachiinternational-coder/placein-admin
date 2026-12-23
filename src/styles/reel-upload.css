@@ -1,0 +1,77 @@
+/* ───────────────────────── Upload reel ───────────────────────── */
+.upload-layout { display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr); gap: 16px; align-items: stretch; }
+.upload-layout > section.panel { display: flex; flex-direction: column; gap: 4px; }
+.upload-layout .lead { color: var(--muted); font-weight: 500; margin: -6px 0 12px; }
+.upload-layout label { display: flex; flex-direction: column; gap: 7px; font-weight: 700; font-size: 13.5px; margin-bottom: 12px; }
+.caption-box { position: relative; }
+.caption-box textarea { width: 100%; min-height: 132px; padding: 12px 14px 30px !important; }
+.caption-box span { position: absolute; right: 12px; bottom: 9px; color: var(--faint); font-size: 12px; font-weight: 600; }
+.req-star { color: var(--red); }
+.pair-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.reel-drop { width: 100%; min-height: 390px; cursor: pointer; text-align: center; padding: 24px; color: var(--ink); }
+.reel-drop > svg { width: 64px; height: 64px; padding: 16px; border-radius: 20px; color: #fff; background: linear-gradient(135deg, #8b9bff, var(--accent)); box-shadow: 0 14px 28px -10px var(--accent); margin-bottom: 8px; }
+.reel-drop b { font-size: 15.5px; }
+.reel-drop span { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.reel-drop small { color: var(--muted); font-weight: 500; max-width: 440px; line-height: 1.5; }
+.reel-drop.over, .reel-stage.over { border-color: var(--gold); background: var(--gold-soft); }
+.reel-stage { border: 2px dashed var(--line-strong); border-radius: 18px; background: var(--surface-2); min-height: 280px; display: flex; align-items: center; justify-content: center; }
+.reel-preview { width: 200px; margin: 18px auto; position: relative; }
+.reel-preview video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 20px; background: #111; display: block; box-shadow: 0 20px 40px -12px rgba(8, 10, 30, 0.45); }
+.reel-preview .play { width: 56px; height: 56px; top: 50%; }
+.reel-preview .time { position: absolute; right: 10px; bottom: 10px; background: rgba(8, 10, 24, 0.72); color: #fff; border-radius: 8px; padding: 3px 8px; font-size: 12px; font-weight: 700; }
+.upload-ok { margin-top: 12px; background: var(--green-soft); border-radius: 14px; padding: 14px; color: var(--green-ink); }
+.upload-ok .ok-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.upload-ok .ok-top b { display: block; }
+.upload-ok .ok-top small { display: block; color: var(--muted); font-weight: 500; margin-top: 2px; }
+.upload-ok .ok-top em, .upload-ok .bar-line em { font-style: normal; font-weight: 700; white-space: nowrap; }
+.text-replace { border: 0; background: transparent; color: var(--green-ink); font-weight: 700; padding: 0 0 0 8px; text-decoration: underline; }
+.upload-ok .bar-line { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.upload-ok .progress { flex: 1; height: 8px; background: rgba(15, 157, 88, 0.15); }
+.upload-ok .progress i { background: linear-gradient(90deg, #45d98f, var(--green)); }
+.req-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.req-row article { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; gap: 8px; align-items: flex-start; background: var(--surface-2); min-width: 0; }
+.req-row svg { flex: 0 0 auto; margin-top: 1px; }
+.req-row b { display: block; font-size: 12.5px; }
+.req-row small { display: block; color: var(--muted); font-weight: 500; font-size: 11px; line-height: 1.35; }
+.req-row .pass { color: var(--green); }
+.req-row .fail { color: var(--red); }
+.req-row .wait { color: var(--faint); }
+.picker { position: relative; }
+.choice {
+  width: 100%; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; color: var(--ink);
+  padding: 9px 12px; text-align: left; border: 1px solid var(--line-strong); border-radius: 13px; background: var(--input-bg); font-weight: 500;
+  transition: 0.18s var(--ease);
+}
+button.choice:hover { border-color: var(--accent); }
+.choice.plain { grid-template-columns: auto minmax(0, 1fr) auto; }
+.choice b, .choice small { display: block; }
+.choice small { color: var(--muted); font-weight: 500; }
+.choice > svg { color: var(--muted); }
+.picker .menu {
+  position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); max-height: 300px; overflow: auto; padding: 6px; animation: pop 0.18s var(--ease);
+}
+.picker .menu .choice { border: 0; background: transparent; }
+.picker .menu .choice:hover { background: var(--surface-2); }
+.cover-row { display: flex; gap: 10px; overflow: auto; padding: 4px 2px 6px; }
+.cover-row button {
+  width: 120px; height: 86px; flex: 0 0 auto; border-radius: 13px; border: 2px solid transparent; padding: 0;
+  background: var(--surface-3) center/cover no-repeat; position: relative; transition: 0.18s var(--ease);
+}
+.cover-row button:hover { transform: translateY(-2px); }
+.cover-row button.on { border-color: var(--gold); box-shadow: 0 0 0 4px var(--gold-soft); }
+.cover-row button i {
+  position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 22px; height: 22px; border-radius: 50%;
+  background: var(--gold); color: var(--gold-ink); display: none; place-items: center;
+}
+.cover-row button.on i { display: grid; }
+.linkish { border: 0; background: transparent; color: var(--accent); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.linkish:disabled { color: var(--faint); }
+.choice.inherited { cursor: default; color: var(--ink); min-height: 46px; background: var(--surface-2); }
+.edit-note { align-items: center; margin: 14px 0 0; }
+.edit-note b { display: block; color: var(--ink); }
+.edit-note span { flex: 1; }
+.upload-layout > section.panel > .edit-note,
+.upload-actions { margin-top: auto; }
+.upload-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 18px; }
+.panel-head h3 { margin: 0; font-size: 14px; }

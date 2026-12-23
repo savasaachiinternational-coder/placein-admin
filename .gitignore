@@ -17,8 +17,7 @@ next-env.d.ts
 !.env.example
 !.env.*.example
 
-# Runtime uploads and logs
-/backend/uploads/
+# Logs
 *.log
 
 # Local deployment settings

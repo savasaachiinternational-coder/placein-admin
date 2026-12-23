@@ -1,0 +1,44 @@
+/* ───────────────────────── Calendar ───────────────────────── */
+.cal { display: grid; grid-template-columns: 72px repeat(7, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.cal b, .cal span { padding: 10px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); min-height: 30px; font-size: 12px; }
+.cal > b { background: var(--surface-2); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
+.cal > span:not(.slot) { color: var(--muted); font-weight: 600; font-size: 11px; }
+.cal .slot { min-height: 120px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.cal .event { border-radius: 9px; padding: 6px 8px; margin: 6px 2px 0; display: block; font-weight: 650; font-size: 11.5px; transition: transform 0.15s var(--ease); }
+.cal .event:hover { transform: translateY(-1px); }
+.cal .event.green { background: var(--green-soft); color: var(--green-ink); }
+.cal .event.amber { background: var(--amber-soft); color: var(--amber-ink); }
+.cal .event.red { background: var(--red-soft); color: var(--red-ink); }
+.cal .event.purple { background: var(--purple-soft); color: var(--purple-ink); }
+.cal .event.blue { background: var(--blue-soft); color: var(--blue-ink); }
+.cal .event.slate { background: var(--slate-soft); color: var(--slate-ink); }
+
+.progress { height: 8px; background: var(--surface-3); border-radius: 99px; overflow: hidden; display: block; }
+.progress i { display: block; height: 100%; background: linear-gradient(90deg, #8b9bff, var(--accent)); border-radius: 99px; transition: width 0.4s var(--ease); }
+.follow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.follow .card strong { font-size: 32px; display: block; font-weight: 800; letter-spacing: -0.04em; margin: 4px 0; }
+.follow .card h3 { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.profile-strip { display: flex; gap: 20px; align-items: center; padding: 20px; margin-bottom: 16px; }
+.profile-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; flex: 1; }
+.profile-meta span, .muted { color: var(--muted); }
+.profile-meta span { display: block; font-size: 12px; font-weight: 600; }
+.thread { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.bubble { background: var(--surface-2); border-radius: 14px 14px 14px 4px; padding: 12px 14px; border: 1px solid var(--line); }
+.bubble.internal { background: var(--amber-soft); border-color: transparent; border-radius: 14px 14px 4px 14px; }
+.bubble small, .rail .muted, .panel .muted { color: var(--muted); font-weight: 500; }
+.incident { border-color: var(--red-soft); background: linear-gradient(180deg, var(--red-soft), var(--surface) 60%); }
+.meter { display: flex; align-items: center; gap: 8px; }
+.meter i { display: block; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #8b9bff, var(--accent)); min-width: 4px; }
+.settings-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) 360px; gap: 16px; align-items: start; }
+.field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.field-grid label, .stack label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 650; color: var(--ink-2); }
+.phone { background: linear-gradient(180deg, var(--navy), var(--navy-2)); color: #fff; border-radius: 30px; padding: 18px; box-shadow: var(--shadow-lg); border: 6px solid #1d2350; }
+.phone .card { color: var(--ink); padding: 12px; }
+.rail .panel-head { margin-bottom: 8px; }
+.rail .panel-head h2 { margin: 0; }
+h1.with-back { display: flex; align-items: center; gap: 10px; }
+h1.with-back button {
+  border: 1px solid var(--line); background: var(--surface); width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  color: inherit; box-shadow: var(--shadow-sm); transition: 0.18s var(--ease);
+}
+h1.with-back button:hover { transform: translateX(-2px); border-color: var(--line-strong); }
